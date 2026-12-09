@@ -67,3 +67,6 @@
 
 [2.1.28]
 - Fixed issues with Internal client response parsing
+
+[2.1.30]
+- Added shared expense model
