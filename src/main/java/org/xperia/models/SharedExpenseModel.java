@@ -18,6 +18,8 @@ public class SharedExpenseModel {
 
     private String userId;
 
+    private String last4BankAccountNo;
+
     public SharedExpenseModel(String transactionDate,
                               String description,
                               String bankReferenceNo,
@@ -25,7 +27,8 @@ public class SharedExpenseModel {
                               Double credit,
                               Double closingBalance,
                               String type,
-                              String userId) {
+                              String userId,
+                              String last4BankAccountNo) {
         this.transactionDate = transactionDate;
         this.description = description;
         this.bankReferenceNo = bankReferenceNo;
@@ -34,6 +37,7 @@ public class SharedExpenseModel {
         this.closingBalance = closingBalance;
         this.type = type;
         this.userId = userId;
+        this.last4BankAccountNo = last4BankAccountNo;
     }
 
     public String getTransactionDate() {
@@ -98,5 +102,13 @@ public class SharedExpenseModel {
 
     public void setUserId(String userId) {
         this.userId = userId;
+    }
+
+    public String getLast4BankAccountNo() {
+        return last4BankAccountNo;
+    }
+
+    public void setLast4BankAccountNo(String last4BankAccountNo) {
+        this.last4BankAccountNo = last4BankAccountNo;
     }
 }
