@@ -70,3 +70,6 @@
 
 [2.1.30]
 - Added shared expense model
+
+[2.1.31]
+- added last4BankAccountNo to SharedExpenseModel
