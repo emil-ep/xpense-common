@@ -73,3 +73,6 @@
 
 [2.1.31]
 - added last4BankAccountNo to SharedExpenseModel
+
+[2.1.32]
+- Moved Kafka producer configuration to xpense-common
