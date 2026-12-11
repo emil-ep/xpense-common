@@ -1,6 +1,8 @@
 package org.xperia.models;
 
-public class SharedExpenseModel {
+import java.io.Serializable;
+
+public class SharedExpenseModel implements Serializable {
 
     private String transactionDate;
 
@@ -19,6 +21,10 @@ public class SharedExpenseModel {
     private String userId;
 
     private String last4BankAccountNo;
+
+    public SharedExpenseModel(){
+
+    }
 
     public SharedExpenseModel(String transactionDate,
                               String description,

@@ -10,6 +10,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.xperia.models.MutualFundSchemeConsumerModel;
+import org.xperia.models.SharedExpenseModel;
+import org.xperia.models.kafka.MailExpenseSerializer;
 import org.xperia.models.kafka.MutualFundSchemeSerializer;
 
 import java.util.Properties;
@@ -34,6 +36,14 @@ public class KafkaProducerConfig {
         Properties props = new Properties();
         props.putAll(baseProducerProps);
         props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, MutualFundSchemeSerializer.class.getName());
+        return new KafkaProducer<>(props);
+    }
+
+    @Bean("mailExpenseProducer")
+    public KafkaProducer<String, SharedExpenseModel> mailExpenseProducer(Properties baseProducerProps){
+        Properties props = new Properties();
+        props.putAll(baseProducerProps);
+        props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, MailExpenseSerializer.class.getName());
         return new KafkaProducer<>(props);
     }
 

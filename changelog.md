@@ -76,3 +76,6 @@
 
 [2.1.32]
 - Moved Kafka producer configuration to xpense-common
+
+[2.1.33]
+- Created kafka producer config for mailExpense
