@@ -1,4 +1,4 @@
-package org.xperia.entities;
+package org.xperia.models.entities;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

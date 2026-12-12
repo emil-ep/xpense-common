@@ -1,4 +1,4 @@
-package org.xperia.entities.mf;
+package org.xperia.models.entities.mf;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

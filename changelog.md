@@ -79,3 +79,6 @@
 
 [2.1.33]
 - Created kafka producer config for mailExpense
+
+[2.1.34]
+- SaveExpense function added to Internal client. Also refactored package structure

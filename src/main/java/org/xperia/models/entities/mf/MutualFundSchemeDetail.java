@@ -1,4 +1,4 @@
-package org.xperia.entities.mf;
+package org.xperia.models.entities.mf;
 
 import jakarta.persistence.*;
 import lombok.Getter;

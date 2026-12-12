@@ -5,7 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.xperia.entities.mf.MutualFundSchemeDetail;
+import org.xperia.models.entities.mf.MutualFundSchemeDetail;
 import org.xperia.models.MFSchemeDetailSearchUIResponseModel;
 import org.xperia.repository.mf.MutualFundSchemeDetailRepository;
 import org.xperia.service.MutualFundSchemeDetailService;

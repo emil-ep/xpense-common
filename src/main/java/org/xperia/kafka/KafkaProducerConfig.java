@@ -1,6 +1,5 @@
 package org.xperia.kafka;
 
-
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
@@ -31,6 +30,7 @@ public class KafkaProducerConfig {
         return props;
     }
 
+    @Deprecated
     @Bean(name = "mutualFundProducer")
     public KafkaProducer<String, MutualFundSchemeConsumerModel> mutualFundProducer(Properties baseProducerProps){
         Properties props = new Properties();
@@ -47,6 +47,7 @@ public class KafkaProducerConfig {
         return new KafkaProducer<>(props);
     }
 
+    @Deprecated
     @Bean(name = "mutualFundDetailProducer")
     public KafkaProducer<String, String> mutualFundDetailProducer(Properties baseProducerProps){
         Properties props = new Properties();
@@ -63,15 +64,22 @@ public class KafkaProducerConfig {
         return new KafkaProducer<>(props);
     }
 
+    @Deprecated
     @Bean("mutualFundSchemeXpenseProducer")
     public XpenseProducer<String, MutualFundSchemeConsumerModel> mutualFundSchemeXpenseProducer(
             @Qualifier("mutualFundProducer") KafkaProducer<String, MutualFundSchemeConsumerModel> kafkaProducer){
         return new XpenseProducer<>(kafkaProducer);
     }
 
+    @Deprecated
     @Bean("mutualFundDetailXpenseProducer")
     public XpenseProducer<String, String> mutualFundDetailXpenseProducer(
             @Qualifier("mutualFundDetailProducer") KafkaProducer<String, String> kafkaProducer){
+        return new XpenseProducer<>(kafkaProducer);
+    }
+
+    @Bean("mailExpenseDetailProducer")
+    public XpenseProducer<String, SharedExpenseModel> mailExpenseDetailProducer(@Qualifier("mailExpenseProducer") KafkaProducer<String, SharedExpenseModel> kafkaProducer){
         return new XpenseProducer<>(kafkaProducer);
     }
 
