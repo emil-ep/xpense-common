@@ -2,7 +2,7 @@ package org.xperia.service;
 
 
 import org.springframework.data.domain.Page;
-import org.xperia.entities.mf.MutualFundSchemeDetail;
+import org.xperia.models.entities.mf.MutualFundSchemeDetail;
 import org.xperia.models.MFSchemeDetailSearchUIResponseModel;
 
 import java.util.List;

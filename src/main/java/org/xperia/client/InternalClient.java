@@ -6,12 +6,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
-import org.xperia.models.SharedMailDetails;
-import org.xperia.models.SharedUserSetting;
-import org.xperia.models.UserOauthToken;
+import org.xperia.models.*;
+import org.xperia.models.consumer.ExpenseConsumerModel;
+import org.xperia.models.consumer.UserOauthTokenConsumerModel;
 import org.xperia.models.response.SuccessResponse;
 
 import java.net.URLEncoder;
@@ -89,14 +90,14 @@ public class InternalClient extends AbstractHttpClient {
         return null;
     }
 
-    public UserOauthToken refreshOauth2Token(String email){
+    public UserOauthTokenConsumerModel refreshOauth2Token(String email){
 
         String url = trackerUrl + "/api/internal/refresh/token" + "?email=" + URLEncoder.encode(email, StandardCharsets.UTF_8);
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setBasicAuth(username, password);
 
         try{
-            ResponseEntity<SuccessResponse<UserOauthToken>> response = this.executePost(
+            ResponseEntity<SuccessResponse<UserOauthTokenConsumerModel>> response = this.executePost(
                     url,
                     null,
                     httpHeaders,
@@ -112,13 +113,13 @@ public class InternalClient extends AbstractHttpClient {
         return null;
     }
 
-    public List<UserOauthToken> findAllAuthTokens(){
+    public List<UserOauthTokenConsumerModel> findAllAuthTokens(){
 
         String url = trackerUrl + "/api/internal/users/google";
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setBasicAuth(username, password);
         try{
-            ResponseEntity<SuccessResponse<List<UserOauthToken>>> response = this.executeGet(
+            ResponseEntity<SuccessResponse<List<UserOauthTokenConsumerModel>>> response = this.executeGet(
                     url,
                     httpHeaders,
                     new ParameterizedTypeReference<>() {}
@@ -133,7 +134,7 @@ public class InternalClient extends AbstractHttpClient {
         return null;
     }
 
-    public UserOauthToken findUserAuthToken(String userId){
+    public UserOauthTokenConsumerModel findUserAuthToken(String userId){
 
         String url = new StringBuilder(trackerUrl)
                 .append("/api/internal/users/")
@@ -143,7 +144,7 @@ public class InternalClient extends AbstractHttpClient {
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setBasicAuth(username, password);
         try{
-            ResponseEntity<SuccessResponse<UserOauthToken>> response = this.executeGet(
+            ResponseEntity<SuccessResponse<UserOauthTokenConsumerModel>> response = this.executeGet(
                     url,
                     httpHeaders,
                     new ParameterizedTypeReference<>() {}
@@ -154,6 +155,31 @@ public class InternalClient extends AbstractHttpClient {
             LOGGER.error("findUserAuthToken response returned body as null");
         }catch (Exception ex){
             LOGGER.error("Error fetching user oauth token from tracker : {}", ex.getMessage(), ex);
+        }
+        return null;
+    }
+
+    public List<ExpenseConsumerModel> saveExpense(SharedExpenseModel sharedExpenseModel){
+
+        String url = new StringBuilder(trackerUrl)
+                .append("/api/internal/expense")
+                .toString();
+        HttpHeaders httpHeaders = new HttpHeaders();
+        httpHeaders.setBasicAuth(username, password);
+        httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+        try{
+            ResponseEntity<SuccessResponse<List<ExpenseConsumerModel>>> response = this.executePost(
+                    url,
+                    sharedExpenseModel,
+                    httpHeaders,
+                    new ParameterizedTypeReference<>() {}
+            );
+            if (response.getBody() != null){
+                return response.getBody().getData();
+            }
+            LOGGER.error("refreshOauth2Token response returned body as null");
+        }catch (Exception ex){
+            LOGGER.error("Error refreshing token using Internal Client : {}", ex.getMessage(), ex);
         }
         return null;
     }
