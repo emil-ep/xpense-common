@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 import org.xperia.models.*;
 import org.xperia.models.consumer.ExpenseConsumerModel;
-import org.xperia.models.consumer.UserOauthTokenConsumerModel;
+import org.xperia.models.SharedOauthTokenModel;
 import org.xperia.models.response.SuccessResponse;
 
 import java.net.URLEncoder;
@@ -90,14 +90,14 @@ public class InternalClient extends AbstractHttpClient {
         return null;
     }
 
-    public UserOauthTokenConsumerModel refreshOauth2Token(String email){
+    public SharedOauthTokenModel refreshOauth2Token(String email){
 
         String url = trackerUrl + "/api/internal/refresh/token" + "?email=" + URLEncoder.encode(email, StandardCharsets.UTF_8);
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setBasicAuth(username, password);
 
         try{
-            ResponseEntity<SuccessResponse<UserOauthTokenConsumerModel>> response = this.executePost(
+            ResponseEntity<SuccessResponse<SharedOauthTokenModel>> response = this.executePost(
                     url,
                     null,
                     httpHeaders,
@@ -113,13 +113,13 @@ public class InternalClient extends AbstractHttpClient {
         return null;
     }
 
-    public List<UserOauthTokenConsumerModel> findAllAuthTokens(){
+    public List<SharedOauthTokenModel> findAllAuthTokens(){
 
         String url = trackerUrl + "/api/internal/users/google";
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setBasicAuth(username, password);
         try{
-            ResponseEntity<SuccessResponse<List<UserOauthTokenConsumerModel>>> response = this.executeGet(
+            ResponseEntity<SuccessResponse<List<SharedOauthTokenModel>>> response = this.executeGet(
                     url,
                     httpHeaders,
                     new ParameterizedTypeReference<>() {}
@@ -134,7 +134,7 @@ public class InternalClient extends AbstractHttpClient {
         return null;
     }
 
-    public UserOauthTokenConsumerModel findUserAuthToken(String userId){
+    public SharedOauthTokenModel findUserAuthToken(String userId){
 
         String url = new StringBuilder(trackerUrl)
                 .append("/api/internal/users/")
@@ -144,7 +144,7 @@ public class InternalClient extends AbstractHttpClient {
         HttpHeaders httpHeaders = new HttpHeaders();
         httpHeaders.setBasicAuth(username, password);
         try{
-            ResponseEntity<SuccessResponse<UserOauthTokenConsumerModel>> response = this.executeGet(
+            ResponseEntity<SuccessResponse<SharedOauthTokenModel>> response = this.executeGet(
                     url,
                     httpHeaders,
                     new ParameterizedTypeReference<>() {}
