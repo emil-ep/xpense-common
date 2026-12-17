@@ -82,3 +82,6 @@
 
 [2.1.34]
 - SaveExpense function added to Internal client. Also refactored package structure
+
+[2.1.35]
+- Renamed UserOauthTokenConsumerModel to SharedOauthTokenModel

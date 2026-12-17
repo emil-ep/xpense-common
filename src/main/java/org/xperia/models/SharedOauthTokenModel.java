@@ -1,4 +1,4 @@
-package org.xperia.models.consumer;
+package org.xperia.models;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserOauthTokenConsumerModel {
+public class SharedOauthTokenModel {
 
     private String id;
 
