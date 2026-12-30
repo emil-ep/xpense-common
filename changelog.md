@@ -85,3 +85,6 @@
 
 [2.1.35]
 - Renamed UserOauthTokenConsumerModel to SharedOauthTokenModel
+
+[2.1.36]
+- Added endpoint to update mail details of user

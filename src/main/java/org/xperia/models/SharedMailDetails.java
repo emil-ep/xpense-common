@@ -11,6 +11,8 @@ import lombok.Setter;
 @NoArgsConstructor
 public class SharedMailDetails {
 
+    private String id;
+
     private String historyId;
 
     private Long lastSynced;
