@@ -55,7 +55,7 @@ public abstract class AbstractHttpClient {
             String url,
             T body,
             HttpHeaders httpHeaders,
-            Class<R> responseType){
+            ParameterizedTypeReference<R> responseType){
 
         return execute(url, HttpMethod.PUT, body, httpHeaders, responseType);
     }

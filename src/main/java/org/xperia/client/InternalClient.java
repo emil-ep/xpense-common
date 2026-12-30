@@ -67,6 +67,29 @@ public class InternalClient extends AbstractHttpClient {
         return null;
     }
 
+    public SharedMailDetails updateMailDetailsOfUser(SharedMailDetails mailDetails){
+
+        String url = trackerUrl + "/api/internal/user/mailDetails";
+
+        HttpHeaders httpHeaders = new HttpHeaders();
+        httpHeaders.setBasicAuth(username, password);
+        try{
+            ResponseEntity<SuccessResponse<SharedMailDetails>> response = this.executePut(
+                    url,
+                    mailDetails,
+                    httpHeaders,
+                    new ParameterizedTypeReference<>() {}
+            );
+            if (response.getBody() != null){
+                return response.getBody().getData();
+            }
+            LOGGER.error("findMailDetailsOfUser response returned body as null");
+        }catch (Exception ex){
+            LOGGER.error("Error fetching user mail details from tracker services : {}", ex.getMessage(), ex);
+        }
+        return null;
+    }
+
     public SharedMailDetails findMailDetailsOfUser(String email) {
 
         String url = trackerUrl + "/api/internal/user/mailDetails"
